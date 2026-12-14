@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Damián Trajster. Desarrollo web, docencia y proyectos de tecnología desde Buenos Aires.">
+  <meta name="theme-color" content="#111c40">
+  <title>Damián Trajster — Portfolio</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAvklEQVR4nGNgGAUDDBjRBYSUff7TwqJ3d7dg2MXAwMDAgk3w2s5Sqlqu5d6NU46JqjaRAbCGAAxoBk2nyPDr6zIJqhncIQADKe1zSDJ0TmUK0WoHPARGHTDqgFEHEFUOkJKvSQWDOwSIKcspBQMeAgPuAKxRgK8BQRcH4AIz2iPxymdULqfcAbjabhAQibe9iF8vdjDgaQCvi5/dPk5xC1lK1RKvHUMnBHQ8Wsm2BF/awJsLkIOPVh2WUTDgAAACjSf4KshbxgAAAABJRU5ErkJggg==">
+  <style>
+:root {
+  --navy: #111c40;
+  --night: #0b1533;
+  --blue: #263f9c;
+  --blue-dark: #1c2e78;
+  --cream: #f3f0e6;
+  --chrome: #d9d9ce;
+  --paper: #fbf8ee;
+  --ink: #101a38;
+  --orange: #ffb548;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+  --sans: "Instrument Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 300px; background: var(--night); color: var(--ink); font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #ea812b; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: fixed; left: 16px; top: 10px; z-index: 10; padding: 12px; background: var(--orange); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.masthead { position: relative; z-index: 2; background: var(--night); color: #e9ecff; border-bottom: 1px solid #4b5786; min-height: 66px; padding: 0 max(27px, calc((100vw - 1320px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand { font: bold 21px/1 var(--mono); display: inline-flex; align-items: center; gap: 9px; letter-spacing: -.07em; flex-shrink: 0; }
+.brand-domain { margin-left: -9px; color: var(--orange); }
+.grid-logo { display: inline-grid; grid-template-columns: repeat(2, 6px); gap: 2px; transform: skewY(-10deg); vertical-align: middle; }
+.grid-logo i { width: 6px; height: 6px; background: #ff925e; }
+.grid-logo i:nth-child(2) { background: #8ce299; }
+.grid-logo i:nth-child(3) { background: #86aaff; }
+.grid-logo i:nth-child(4) { background: #ffcb70; }
+.masthead nav { display: flex; align-items: center; gap: clamp(15px, 3vw, 40px); font: bold 13px var(--mono); }
+.masthead nav a:hover, .site-footer a:hover { color: var(--orange); text-decoration: underline; }
+.masthead .nav-contact { padding: 8px 11px; border: 1px solid #7582b2; }
+.nav-contact span { color: var(--orange); padding-left: 3px; }
+.desktop { position: relative; isolation: isolate; min-height: calc(100vh - 66px); padding: 45px 34px 68px; display: grid; grid-template-columns: 86px minmax(0, 1138px); gap: 30px; justify-content: center; }
+.wallpaper { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 75% 8%, #31428e 0%, #223365 34%, transparent 72%), var(--navy); }
+.wallpaper::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #9baaff 0.8px, transparent 1px) 0 0 / 20px 20px; opacity: .24; pointer-events: none; }
+.shortcuts { align-self: start; display: grid; gap: 23px; padding-top: 8px; }
+.shortcuts a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 0; color: #fff; font: bold 12px var(--mono); text-shadow: 1px 2px #07112d; }
+.shortcuts a:hover { background: #8399ef38; }
+.sprite { width: 48px; height: 48px; flex: 0 0 auto; background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAAgCAYAAADaInAlAAACqElEQVR4nO2bu0sDMRzHfxX/ABF08IXPQXG7QRx0sKhVnNw6uCnoaH2gkziI4qOOCro5uDmI+Cp1sIM43CY6+AQfg4L4Bwh1kMjZ3uWSXNKk9PeZ2kvyy9HfN98kdykAgiAIUqCEMi+UNgykVXT0eX+Q1Rein2K3i9cnU1I7aeldkRoPkUeR7htA9OLqAITmwY1AwW/2xoTb1laGmaaip9ek9KmlrKpLyTQIAPDxcmbUVEgVgC5I8u04/fas2DfUVobTKkTwPlIiOySUb31JjxkUJgEML25zBd2eHRa6GQD25JM6KkXATWzeuyw+59u8vK5fmfM4eX88/PutjHIAnuQTnCLwq2uESHx4uFxWGr++bfrfd6MEAMCXfN42VswQp/BhfekYxmciOYlpnADyGgabZ2F8JiJNBOtLx38x3SgoAfxOF3QXIDsA3Qs2IgLyWQQWERkpgNLGGmWxH/cBQlaSWmfodFR6vzs9m9xtSPJE3IC1jZECAACAxk41ce/OIW2PpEPWltS1wFp1s2fZxPMNAIg/A+CZEnhdw1wB3J0rDa9CBCphEYGIUzAJIMi+HpEHbV0gumg01wEUI3v0E5tXSSphZ60LMgWRStjQ0W0xx6QKIMiz/HxHZNHmB9lhiKwFMhPrNSV0dFtcIjDOAVTuAFghyZ+O03cLIizHwlz1UwkbAMA1oV6WT0Tg1c6JcQLIBTT7J6NT9I3gZN+VZ9nqUStXLF47d0La+cVwFQAe4NBPkOQ78ZsSuBxgczFKLR+d3eUJh3ggK/kEmgiyBEA/uxel2mI+nPtTvffntXk3ZCbfLyYeCStwqKPh7fYi8AGFiqZ25hHHegwsCKyvg3UcC9NxIMQoASC5h1kArZEF4U7yYW1QqFB3Ac7Rq+oPIwiCIAiCaOEHQn8NvXeostoAAAAASUVORK5CYII=") no-repeat 0 0 / 192px 48px; image-rendering: pixelated; }
+.sprite-folder { background-position-x: -48px; }
+.sprite-books { background-position-x: -96px; }
+.sprite-mail { background-position-x: -144px; }
+.workspace { min-width: 0; }
+.window { border: 1px solid #0b132a; padding: 3px; background: var(--chrome); box-shadow: inset 2px 2px #fffdf0, inset -2px -2px #888a87, 6px 7px 0 #0b123763; }
+.titlebar { min-height: 31px; background: linear-gradient(90deg, #203481, #3959bd); color: white; font: bold 13px/1 var(--mono); letter-spacing: .025em; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3px 5px 3px 9px; }
+.titlebar > span > span:first-child { color: #e9c973; }
+.window-controls { display: flex; gap: 4px; }
+.window-controls button, .titlebar form button { display: grid; place-items: center; width: 24px; height: 22px; padding: 0; color: #152249; background: var(--chrome); border: 1px solid #171e37; box-shadow: inset 1px 1px #fff, inset -1px -1px #858582; font: bold 15px/1 var(--mono); }
+.window-controls button:hover, .titlebar form button:hover { background: var(--orange); }
+.hero-body { display: grid; grid-template-columns: 1.16fr 1fr; align-items: stretch; background: var(--cream); min-height: 420px; }
+.hero-copy { position: relative; z-index: 1; padding: clamp(35px, 4.4vw, 65px) 16px 45px clamp(26px, 4.2vw, 62px); }
+.prompt { font: bold 12px/1.4 var(--mono); letter-spacing: .12em; color: var(--blue-dark); margin: 0 0 13px; }
+.prompt span { color: #a34c12; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(61px, 7.2vw, 111px); line-height: .86; letter-spacing: -.09em; margin: 0 0 22px; font-weight: 900; }
+h1 em { font-style: normal; color: #293e9b; }
+.name-dot { color: #f09035; }
+.role { color: #152356; font: bold clamp(12px, 1.45vw, 17px)/1.35 var(--mono); margin: 0 0 12px; }
+.role span { color: #a34c12; }
+.intro { max-width: 390px; color: #353e56; font-size: 16px; line-height: 1.5; margin-bottom: 25px; }
+.actions { display: flex; flex-wrap: wrap; gap: 11px; }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 13px; min-height: 43px; padding: 9px 13px; background: #e7e4d9; border: 1px solid #27304a; box-shadow: inset 2px 2px #fff9ec, inset -2px -2px #a8a397, 2px 2px #192044; font: bold 13px/1.2 var(--mono); }
+.button.primary { background: var(--orange); box-shadow: inset 2px 2px #ffe3a0, inset -2px -2px #be7626, 2px 2px #192044; }
+.button:hover { background: #fff2d4; }
+.button.primary:hover { background: #ffcc76; }
+.button:active { transform: translate(2px, 2px); box-shadow: inset 1px 1px #777066; }
+.hero-art { position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 52% 49%, #5267cd, #3148a3 58%, #192763 100%); }
+.art-grid { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(#b9cbff31 1px, transparent 1px), linear-gradient(90deg, #b9cbff31 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(ellipse, #000 38%, transparent 97%); }
+.computer { width: min(96%, 445px); height: auto; image-rendering: pixelated; filter: drop-shadow(2px 7px 9px #12183c69); margin: 0 0 12px; }
+.statusbar { border-top: 3px solid var(--chrome); display: grid; grid-template-columns: 1fr auto; gap: 3px; font: 11px/1.3 var(--mono); }
+.statusbar span { padding: 4px 10px; border: 1px solid; border-color: #888a87 #fbf9eb #fbf9eb #888a87; }
+.statusbar i { display: inline-block; width: 7px; height: 7px; margin-right: 5px; background: #288548; border: 1px solid #13472c; box-shadow: 1px 1px #f5f5e6; }
+.restore-card { padding: 20px; background: #252f61; border: 1px dashed #aebcf2; }
+.expanded .hero { position: relative; z-index: 1; }
+@media (min-width: 761px) { .expanded .hero { margin-left: -110px; } .expanded .hero-body { min-height: 530px; } }
+.project-section { margin: 40px 0 34px; color: #fffaf0; }
+.path { margin: 0 0 8px; color: #c7d2ff; font: bold 11px var(--mono); letter-spacing: .14em; }
+.path span { color: var(--orange); }
+.project-section h2, .info h2 { font-size: clamp(32px, 4.5vw, 52px); line-height: .98; letter-spacing: -.06em; margin: 0 0 17px; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.project { display: flex; flex-direction: column; color: var(--ink); min-width: 0; }
+.project .titlebar { font-size: 11px; min-height: 24px; }
+.thumbnail { height: 133px; position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.radar { background: repeating-linear-gradient(#0e2432 0 3px, #112937 4px 5px); color: #a3fbbb; }
+.radar > span { font: bold 24px/.91 var(--mono); letter-spacing: -.08em; z-index: 1; }
+.radar > span i { color: #ffbd60; font-style: normal; }
+.radar-display { width: 95px; aspect-ratio: 1; border: 1px solid #5cc88a; border-radius: 50%; position: relative; overflow: hidden; background: repeating-radial-gradient(circle, transparent 0 10px, #81fbaa40 11px 12px); }
+.radar-lens { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49%, #81fbaa57 50% 51%, transparent 51%), linear-gradient(0deg, transparent 49%, #81fbaa57 50% 51%, transparent 51%), conic-gradient(from 345deg, transparent 14%, #7cfda899 24%, transparent 24%); }
+.radar-display i { position: absolute; top: 27%; left: 69%; background: #bcffd1; width: 4px; height: 4px; box-shadow: 0 0 8px #a5ffc0; }
+.radar-display i:nth-of-type(2) { top: 50%; left: 25%; }.radar-display i:nth-of-type(3) { top: 63%; left: 67%; }
+.academy { background: repeating-conic-gradient(#2f2762 0% 25%, #302962 0% 50%) 0 0 / 24px 24px; color: #fbddad; }
+.game { width: 91px; height: 74px; position: relative; background: repeating-conic-gradient(#8461aa 0% 25%, #75519f 0% 50%) 0 0 / 16px 16px; border: 7px solid #bca1d0; border-top-color: #d6b6e0; border-bottom-color: #63418a; box-shadow: 5px 5px #1d1746; }
+.door { position: absolute; top: -6px; height: 22px; width: 19px; left: 25px; border: 4px solid #373064; background: #e6ab72; }
+.player { position: absolute; left: 31px; top: 34px; width: 8px; height: 9px; background: #f4bc8f; box-shadow: 0 -5px #41283e, -4px 5px #67d6ce, 4px 5px #67d6ce, 0 7px #67d6ce, -3px 12px #382250, 3px 12px #382250; }
+.plant { position: absolute; right: 6px; top: 11px; width: 10px; height: 7px; background: #cf8a66; box-shadow: 0 -6px #7bd08c, -3px -10px #61b276, 3px -10px #61b276; }
+.game-text { font: bold 17px/1.05 var(--mono); text-shadow: 2px 2px #120f33; }
+.starwars { background: radial-gradient(ellipse at 65% 90%, #242c58, #080e25 70%); }
+.starwars > span { z-index: 1; color: #ffd66e; font: 900 33px/.77 var(--sans); letter-spacing: -.08em; text-align: center; text-shadow: 2px 2px #0b112a; }
+.stars { position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle at 17% 22%, #fff 0 1px, transparent 2px), radial-gradient(circle at 69% 42%, #c5cdfc 0 1px, transparent 2px), radial-gradient(circle at 48% 81%, #fff 0 1px, transparent 2px); background-size: 87px 79px, 67px 91px, 113px 53px; opacity: .65; }
+.saber { position: absolute; left: 1%; top: 72%; width: 31%; height: 3px; transform: rotate(-32deg); background: #dfedff; box-shadow: 0 0 9px 3px #407dff; }
+.saber.red { left: auto; right: 1%; transform: rotate(32deg); background: #ffe7d2; box-shadow: 0 0 9px 3px #f55166; }
+.project-copy { background: var(--paper); flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 16px 15px 14px; }
+.project-copy h3 { font-size: 20px; line-height: 1.1; letter-spacing: -.035em; margin: 0 0 8px; }
+.project-copy p { color: #42485d; font-size: 14px; line-height: 1.45; margin: 0 0 12px; }
+.tags { margin: auto 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; list-style: none; }
+.tags li { border: 1px solid #c8c9d5; background: #eeedf1; padding: 3px 5px; font: bold 10px var(--mono); color: #28396e; }
+.project-link { background: none; border: 0; padding: 7px 2px 3px; color: #243b93; text-decoration: underline; text-underline-offset: 3px; font: bold 12px var(--mono); }
+.project-link:hover { color: #8b4300; }
+.info { margin: 0 0 24px; }
+.info-body { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; background: var(--cream); padding: clamp(22px, 4vw, 45px); }
+.info-body p:not(.prompt) { color: #42485d; line-height: 1.55; margin: 0; max-width: 520px; }
+.teaching-list { margin: 0; list-style: none; padding: 0; align-self: center; }
+.teaching-list li { display: flex; flex-wrap: wrap; gap: 4px 17px; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #b1b4c4; padding: 10px 0; }
+.teaching-list strong { color: #20377c; font-size: 15px; }
+.teaching-list span { color: #42485d; font: 12px var(--mono); }
+.contact .info-body { grid-template-columns: 1fr auto; align-items: center; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #d4dcff; font: 12px var(--mono); }
+.taskbar { position: fixed; inset: auto 0 0; z-index: 3; color: #182140; background: var(--chrome); border-top: 2px solid #ffffed; box-shadow: 0 -2px #111a36; }
+.taskbar-inner { max-width: 1375px; margin: auto; min-height: 42px; display: flex; align-items: center; gap: 9px; padding: 5px 24px; font: bold 12px var(--mono); }
+.taskbar summary, .task { display: flex; align-items: center; gap: 7px; padding: 5px 9px; min-height: 28px; cursor: pointer; border: 1px solid; border-color: #fffdf1 #52586a #52586a #fffdf1; background: #dcdcd4; box-shadow: inset -1px -1px #9fa29f; list-style: none; }
+.taskbar summary::-webkit-details-marker { display: none; }
+.taskbar summary:hover, .task:hover { background: #ece9d9; }
+.taskbar details[open] summary, .task.active { background: #cbd2e3; border-color: #777c8c #fffdf1 #fffdf1 #777c8c; box-shadow: inset 1px 1px #a3aabd; }
+.taskbar details { position: relative; }
+.taskbar nav { display: grid; position: absolute; left: 0; bottom: calc(100% + 8px); min-width: 172px; padding: 4px; background: var(--chrome); border: 2px solid; border-color: white #65708b #65708b white; box-shadow: 4px 4px #0a123669; }
+.taskbar nav a { padding: 4px 8px; display: flex; align-items: center; gap: 10px; }
+.taskbar nav a:hover { background: var(--blue-dark); color: white; }
+.taskbar nav .sprite { width: 24px; height: 24px; background-size: 96px 24px; }
+.taskbar nav .sprite-folder { background-position-x: -24px; }
+.taskbar nav .sprite-books { background-position-x: -48px; }
+.taskbar nav .sprite-mail { background-position-x: -72px; }
+.task-separator { width: 2px; height: 25px; border-left: 1px solid #8a8d92; border-right: 1px solid #f3f1e8; }
+.clock { margin-left: auto; padding: 5px 9px; border: 1px solid; border-color: #92959b #f8f7ec #f8f7ec #92959b; text-align: center; white-space: nowrap; }
+.clock-city { color: #49506a; }
+dialog.window { color: var(--ink); width: min(520px, calc(100% - 28px)); }
+dialog::backdrop { background: #070c27bd; }
+.dialog-body { background: var(--paper); padding: 24px; line-height: 1.55; }
+.dialog-body h2 { margin-bottom: 10px; letter-spacing: -.04em; font-size: 31px; }
+.dialog-body ul { padding-left: 21px; margin-bottom: 21px; }
+@media (max-width: 920px) {
+  .desktop { grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding-inline: 22px; }
+  .shortcuts a { font-size: 10px; }
+  .hero-copy { padding-left: 26px; }
+  .expanded .hero { margin-left: -82px; }
+  .thumbnail { gap: 6px; }
+  .radar-display { width: 76px; }
+  .game { width: 72px; }
+  .game-text { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .desktop { display: block; padding: 18px 19px 65px; }
+  .shortcuts { display: flex; gap: 13px; padding: 0 0 14px; }
+  .shortcuts a { min-width: 55px; }
+  .shortcuts .sprite { width: 32px; height: 32px; background-size: 128px 32px; }
+  .shortcuts .sprite-folder { background-position-x: -32px; }
+  .shortcuts .sprite-books { background-position-x: -64px; }
+  .shortcuts .sprite-mail { background-position-x: -96px; }
+  .hero-body { min-height: 0; }
+  .hero-copy { padding-bottom: 35px; }
+  h1 { font-size: clamp(53px, 10.6vw, 81px); }
+  .expanded .hero { margin-inline: -10px; }
+  .expanded .hero-body { grid-template-columns: 1fr; }
+  .expanded .hero-art { max-height: 310px; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .masthead { min-height: 57px; padding-inline: 13px; gap: 10px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand-domain { margin-left: -6px; }
+  .masthead nav { gap: clamp(7px, 2vw, 12px); font-size: clamp(9px, 2.65vw, 11px); }
+  .masthead .nav-contact { padding: 6px 4px; }
+  .nav-contact span { display: none; }
+  .desktop { padding-inline: 13px; }
+  .hero-body, .contact .info-body, .info-body { grid-template-columns: 1fr; }
+  .hero-copy { padding: 30px 20px 28px; }
+  h1 { font-size: clamp(56px, 14vw, 78px); margin-bottom: 17px; }
+  .hero-art { min-height: 235px; }
+  .computer { width: min(72%, 275px); }
+  .expanded .computer { width: min(85%, 292px); }
+  .projects { grid-template-columns: 1fr; }
+  .thumbnail { height: 145px; }
+  .taskbar-inner { padding-inline: 10px; gap: 6px; }
+  .contact .button { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <a class="brand" href="#inicio" data-restore><span class="grid-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> damian<span class="brand-domain">.dev</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#proyectos" data-restore>Proyectos</a>
+      <a href="#docencia" data-restore>Docencia</a>
+      <a class="nav-contact" href="#contacto" data-restore>Contacto <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <div class="desktop" id="inicio">
+      <div class="wallpaper" aria-hidden="true"></div>
+      <aside class="shortcuts" aria-label="Accesos directos">
+        <a href="#inicio" data-restore><span class="sprite sprite-pc"></span>Mi perfil</a>
+        <a href="#proyectos" data-restore><span class="sprite sprite-folder"></span>Proyectos</a>
+        <a href="#docencia" data-restore><span class="sprite sprite-books"></span>Docencia</a>
+        <a href="#contacto" data-restore><span class="sprite sprite-mail"></span>Contacto</a>
+      </aside>
+
+      <div class="workspace">
+        <section class="window hero" id="perfil" aria-labelledby="nombre">
+          <header class="titlebar">
+            <span><span class="app-icon" aria-hidden="true">▣</span> <span id="window-title">Bienvenida.exe</span></span>
+            <div class="window-controls">
+              <button type="button" id="minimize" aria-label="Minimizar presentación" title="Minimizar">_</button>
+              <button type="button" id="maximize" aria-label="Ampliar presentación" title="Ampliar" aria-pressed="false">□</button>
+            </div>
+          </header>
+          <div class="hero-body">
+            <div class="hero-copy">
+              <p class="prompt"><span aria-hidden="true">▸</span> HOLA, SOY</p>
+              <h1 id="nombre">Damián<br><em>Trajster</em><span class="name-dot">.</span></h1>
+              <p class="role">Desarrollador web <span aria-hidden="true">/</span> Docente</p>
+              <p class="intro">Desarrollo para la web y enseño a programar. Desde Buenos Aires, conecto el código con proyectos que se pueden probar, compartir y seguir construyendo.</p>
+              <div class="actions">
+                <a class="button primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↘</span></a>
+                <a class="button" href="#contacto">Contactame <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="hero-art">
+              <div class="art-grid" aria-hidden="true"></div>
+              <img class="computer" src="data:image/png;base64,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" alt="" width="640" height="608" fetchpriority="high">
+            </div>
+          </div>
+          <footer class="statusbar">
+            <span><i></i> En línea</span><span>Buenos Aires, AR</span>
+          </footer>
+        </section>
+        <div class="restore-card" id="restore-card" hidden><button type="button" class="button" id="restore">Restaurar Bienvenida.exe</button></div>
+
+        <section id="proyectos" class="project-section" aria-labelledby="project-heading">
+          <p class="path"><span aria-hidden="true">▰</span> C:\PORTFOLIO\PROYECTOS</p>
+          <h2 id="project-heading">Proyectos</h2>
+          <div class="projects">
+            <article class="window project">
+              <div class="titlebar"><span><span aria-hidden="true">▣</span> radartech.html</span></div>
+              <div class="thumbnail radar" aria-hidden="true">
+                <div class="radar-display"><div class="radar-lens"></div><i></i><i></i><i></i></div>
+                <span>RADAR<br>TECH<i>_</i></span>
+              </div>
+              <div class="project-copy">
+                <h3>RadarTech BA</h3>
+                <p>Agenda de eventos de tecnología de Buenos Aires y Argentina.</p>
+                <ul class="tags" aria-label="Tecnologías"><li>Astro</li><li>Tailwind CSS</li></ul>
+                <button type="button" class="project-link" data-project="radar" aria-label="Ver proyecto RadarTech BA">Ver proyecto <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+            <article class="window project">
+              <div class="titlebar"><span><span aria-hidden="true">▣</span> academy.exe</span></div>
+              <div class="thumbnail academy" aria-hidden="true">
+                <div class="game"><span class="door"></span><span class="player"></span><span class="plant"></span></div>
+                <span class="game-text">TRAJSTER<br>ACADEMY</span>
+              </div>
+              <div class="project-copy">
+                <h3>Trajster Academy</h3>
+                <p>Proyecto de aprendizaje gamificado con aulas que se exploran como en un RPG 2D.</p>
+                <ul class="tags" aria-label="Temas"><li>Educación</li><li>RPG 2D</li></ul>
+                <button type="button" class="project-link" data-project="academy" aria-label="Ver proyecto Trajster Academy">Ver proyecto <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+            <article class="window project">
+              <div class="titlebar"><span><span aria-hidden="true">▣</span> starwars.py</span></div>
+              <div class="thumbnail starwars" aria-hidden="true"><span>STAR<br>WARS</span><div class="stars"></div><div class="saber blue"></div><div class="saber red"></div></div>
+              <div class="project-copy">
+                <h3>Catálogo Star Wars</h3>
+                <p>Proyecto de aula que reúne un buscador, fichas de personajes y una base de datos relacional.</p>
+                <ul class="tags" aria-label="Tecnologías"><li>Flask</li><li>MySQL</li></ul>
+                <button type="button" class="project-link" data-project="starwars" aria-label="Ver proyecto Catálogo Star Wars">Ver proyecto <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="docencia" class="window info" aria-labelledby="teaching-heading">
+          <header class="titlebar"><span><span aria-hidden="true">▤</span> docencia.txt</span></header>
+          <div class="info-body">
+            <div>
+              <p class="prompt"><span aria-hidden="true">▸</span> FORMACIÓN PROFESIONAL</p>
+              <h2 id="teaching-heading">Del código al aula</h2>
+              <p>Soy docente y coordinador en el CFP 20 – AMDELCO. También doy clases de diseño web en el CFP 29 y de marketing digital en el CFP 19 – Cáritas.</p>
+            </div>
+            <ul class="teaching-list">
+              <li><strong>Desarrollo web</strong><span>HTML, CSS, JavaScript y React</span></li>
+              <li><strong>Programación</strong><span>Python, POO y bases de datos</span></li>
+              <li><strong>Microcredenciales</strong><span>Linux, DevOps y ciberseguridad web</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="contacto" class="window info contact" aria-labelledby="contact-heading">
+          <header class="titlebar"><span><span aria-hidden="true">✉</span> contacto.msg</span></header>
+          <div class="info-body">
+            <div><h2 id="contact-heading">¿Hablamos?</h2><p>Escribime si querés conversar sobre un proyecto web, una clase o una colaboración.</p></div>
+            <a class="button primary" href="https://www.instagram.com/damian_dev_web/" target="_blank" rel="noopener noreferrer">@damian_dev_web <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+        <footer class="site-footer"><span>© Damián Trajster</span><a href="#inicio" data-restore>Volver al inicio ↑</a></footer>
+      </div>
+    </div>
+  </main>
+
+  <div class="taskbar">
+    <div class="taskbar-inner">
+      <details id="start-menu">
+        <summary><span class="grid-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Inicio</summary>
+        <nav aria-label="Menú Inicio">
+          <a href="#inicio" data-restore><span class="sprite sprite-pc"></span> Mi perfil</a>
+          <a href="#proyectos" data-restore><span class="sprite sprite-folder"></span> Proyectos</a>
+          <a href="#docencia" data-restore><span class="sprite sprite-books"></span> Docencia</a>
+          <a href="#contacto" data-restore><span class="sprite sprite-mail"></span> Contacto</a>
+        </nav>
+      </details>
+      <span class="task-separator" aria-hidden="true"></span>
+      <button type="button" class="task active" id="task-toggle" aria-controls="perfil"><span aria-hidden="true">▣</span> Bienvenida.exe</button>
+      <div class="clock" aria-label="Hora de Buenos Aires"><span aria-hidden="true">◷</span> <time id="clock"></time><span class="clock-city"> AR</span></div>
+    </div>
+  </div>
+
+  <dialog id="project-dialog" class="window" aria-labelledby="dialog-heading">
+    <header class="titlebar"><span id="dialog-file"></span><form method="dialog"><button type="submit" autofocus aria-label="Cerrar detalles">×</button></form></header>
+    <div class="dialog-body">
+      <h2 id="dialog-heading"></h2>
+      <p id="dialog-description"></p>
+      <ul id="dialog-points"></ul>
+      <form method="dialog"><button class="button" type="submit">Cerrar</button></form>
+    </div>
+  </dialog>
+<script>
+const welcome = document.querySelector('#perfil');
+const restoreCard = document.querySelector('#restore-card');
+const taskButton = document.querySelector('#task-toggle');
+const maximizeButton = document.querySelector('#maximize');
+const startMenu = document.querySelector('#start-menu');
+
+function setMinimized(minimized) {
+  welcome.hidden = minimized;
+  restoreCard.hidden = !minimized;
+  taskButton.classList.toggle('active', !minimized);
+  taskButton.setAttribute('aria-expanded', String(!minimized));
+}
+
+setMinimized(false);
+document.querySelector('#minimize').addEventListener('click', () => {
+  setMinimized(true);
+  document.querySelector('#restore').focus();
+});
+document.querySelector('#restore').addEventListener('click', () => {
+  setMinimized(false);
+  document.querySelector('#minimize').focus();
+});
+taskButton.addEventListener('click', () => {
+  const isAtTop = window.scrollY < 120;
+  if (welcome.hidden || !isAtTop) {
+    setMinimized(false);
+    document.querySelector('#inicio').scrollIntoView();
+  } else {
+    setMinimized(true);
+  }
+});
+
+maximizeButton.addEventListener('click', () => {
+  const expanded = document.querySelector('.desktop').classList.toggle('expanded');
+  const label = expanded ? 'Restaurar tamaño de la presentación' : 'Ampliar presentación';
+  maximizeButton.title = label;
+  maximizeButton.setAttribute('aria-label', label);
+  maximizeButton.setAttribute('aria-pressed', String(expanded));
+});
+document.querySelectorAll('[data-restore]').forEach(link => {
+  link.addEventListener('click', () => {
+    if (link.hash === '#inicio') setMinimized(false);
+    startMenu.open = false;
+  });
+});
+document.addEventListener('click', event => {
+  if (!startMenu.contains(event.target)) startMenu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && startMenu.open) {
+    startMenu.open = false;
+    startMenu.querySelector('summary').focus();
+  }
+});
+
+const clock = document.querySelector('#clock');
+const buenosAiresTime = new Intl.DateTimeFormat('es-AR', {
+  timeZone: 'America/Argentina/Buenos_Aires',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+function updateClock() {
+  const now = new Date();
+  clock.textContent = buenosAiresTime.format(now);
+  clock.dateTime = now.toISOString();
+}
+updateClock();
+setInterval(updateClock, 10000);
+
+const projectDetails = {
+  radar: {
+    file: 'radartech.html',
+    title: 'RadarTech BA',
+    description: 'Una agenda web pensada para encontrar charlas, encuentros y otros eventos de tecnología en Buenos Aires y el resto de Argentina.',
+    points: ['Búsqueda y filtros por categoría y estado.', 'Fichas de eventos con información para planificar la visita.', 'Desarrollado con Astro y Tailwind CSS.'],
+  },
+  academy: {
+    file: 'academy.exe',
+    title: 'Trajster Academy',
+    description: 'Un proyecto de microaprendizaje donde un edificio virtual funciona como mapa y cada aula presenta un tema.',
+    points: ['Exploración en 2D con vista cenital.', 'Linux como tema de la primera aula.', 'Aulas pensadas para incorporar nuevas actividades.'],
+  },
+  starwars: {
+    file: 'starwars.py',
+    title: 'Catálogo Star Wars',
+    description: 'Un proyecto de aula para practicar el recorrido completo de una aplicación web, desde la consulta SQL hasta la vista de un personaje.',
+    points: ['Buscador por nombre y filtros por categoría.', 'Listado, vista previa y fichas de personajes.', 'Flask y una base MySQL con cuatro tablas relacionadas.'],
+  },
+};
+const dialog = document.querySelector('#project-dialog');
+document.querySelectorAll('[data-project]').forEach(button => {
+  button.addEventListener('click', () => {
+    const project = projectDetails[button.dataset.project];
+    dialog.querySelector('#dialog-file').textContent = project.file;
+    dialog.querySelector('#dialog-heading').textContent = project.title;
+    dialog.querySelector('#dialog-description').textContent = project.description;
+    dialog.querySelector('#dialog-points').replaceChildren(...project.points.map(point => {
+      const item = document.createElement('li');
+      item.textContent = point;
+      return item;
+    }));
+    dialog.showModal();
+  });
+});
+</script>
+</body>
+</html>
